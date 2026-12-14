@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Multiplication Table</title>
+</head>
+<body>
+
+  <h2>Multiplication Table Generator</h2>
+
+  <input type="number" id="numInput" placeholder="Enter a number">
+  <button onclick="generateTable()">Generate Table</button>
+
+  <div id="output"></div>
+
+  <script>
+    function generateTable() {
+      let input = document.getElementById("numInput").value;
+      let outputDiv = document.getElementById("output");
+
+      if (input === "") {
+        outputDiv.innerHTML = "<p>Please enter a number.</p>";
+        return;
+      }
+
+      let number = Number(input);
+      let tableHTML = "";
+
+      // Use a for loop to iterate from 1 to 10
+      for (let i = 1; i <= 10; i++) {
+        let result = number * i;
+        tableHTML += `<p>${number} x ${i} = ${result}</p>`;
+      }
+
+      outputDiv.innerHTML = tableHTML;
+    }
+  </script>
+
+</body>
+</html>

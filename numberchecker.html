@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Number Checker</title>
+</head>
+<body>
+
+  <h2>Positive, Negative, or Zero Checker</h2>
+  
+  <input type="number" id="numInput" placeholder="Enter a number">
+  <button onclick="checkNumber()">Check</button>
+
+  <p id="result"></p>
+
+  <script>
+    function checkNumber() {
+      let input = document.getElementById("numInput").value;
+      let resultText = document.getElementById("result");
+
+      // Check if the input box was left empty
+      if (input === "") {
+        resultText.textContent = "Please enter a number.";
+        return;
+      }
+
+      let number = Number(input);
+
+      if (number > 0) {
+        resultText.textContent = number + " is a positive number.";
+      } else if (number < 0) {
+        resultText.textContent = number + " is a negative number.";
+      } else if (number === 0) {
+        resultText.textContent = "The number is zero.";
+      } else {
+        resultText.textContent = "Invalid input.";
+      }
+    }
+  </script>
+
+</body>
+</html>
